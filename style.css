@@ -1,0 +1,484 @@
+/* =========================================================
+   HYPERDRIVE 3D — Stylesheet
+   HUD, Loading Screen, UI Overlays
+   ========================================================= */
+
+/* ---------- Base Reset & Body ---------- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --accent:    #00e5ff;
+    --accent2:   #ff3d00;
+    --green:     #00ff88;
+    --red:       #ff2222;
+    --amber:     #ffaa00;
+    --hud-bg:    rgba(0,0,0,0.55);
+    --hud-border:rgba(0,229,255,0.25);
+    --font-mono: 'Courier New', Courier, monospace;
+    --font-disp: 'Arial Black', 'Impact', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: var(--font-mono);
+    color: #fff;
+    user-select: none;
+    cursor: none;
+}
+
+/* ---------- Canvas ---------- */
+#game-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 0;
+}
+
+/* ---------- Loading Screen ---------- */
+#loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 0.8s ease;
+}
+
+#loading-screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(0,229,255,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(255,61,0,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.loader-content {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.loader-logo {
+    font-family: var(--font-disp);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    letter-spacing: 0.15em;
+    color: #fff;
+    text-shadow:
+        0 0 20px var(--accent),
+        0 0 60px rgba(0,229,255,0.3);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.loader-sub {
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    color: var(--accent);
+    margin-top: 0.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.8;
+}
+
+.loader-bar-wrap {
+    width: 320px;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+    margin: 0 auto 1rem;
+}
+
+.loader-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #fff);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 12px var(--accent);
+}
+
+.loader-status {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+}
+
+@keyframes pulse-glow {
+    0%, 100% { text-shadow: 0 0 20px var(--accent), 0 0 60px rgba(0,229,255,0.3); }
+    50%       { text-shadow: 0 0 40px var(--accent), 0 0 100px rgba(0,229,255,0.5); }
+}
+
+/* ---------- HUD Wrapper ---------- */
+#hud {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#hud.hidden { display: none; }
+
+/* ---------- Top Bar ---------- */
+#top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+
+#top-left, #top-right {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.75);
+}
+
+.game-title {
+    font-family: var(--font-disp);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+}
+
+#fps-counter {
+    color: var(--green);
+    font-size: 0.7rem;
+}
+
+/* ---------- Speedometer Cluster (bottom center) ---------- */
+#speedo-cluster {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: flex-end;
+    gap: 1rem;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 14px;
+    padding: 0.8rem 1.4rem;
+    backdrop-filter: blur(8px);
+}
+
+#speed-digital {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+#speed-val {
+    font-family: var(--font-disp);
+    font-size: 2.2rem;
+    color: #fff;
+    line-height: 1;
+}
+
+#speed-unit {
+    display: block;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    margin-top: 0.1rem;
+}
+
+#gear-display {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+#gear-num {
+    font-family: var(--font-disp);
+    font-size: 1.8rem;
+    color: var(--accent);
+    text-shadow: 0 0 10px var(--accent);
+    line-height: 1;
+}
+
+#gear-label {
+    display: block;
+    font-size: 0.5rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.5);
+}
+
+/* ---------- Camera Mode (top center) ---------- */
+#camera-mode {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 20px;
+    padding: 0.25rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    backdrop-filter: blur(8px);
+}
+
+#cam-name {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+}
+
+.cam-hint {
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+}
+
+/* ---------- Controls Panel (bottom-left) ---------- */
+#controls-panel {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.2rem;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    backdrop-filter: blur(8px);
+    pointer-events: auto;
+    min-width: 170px;
+}
+
+.ctrl-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid var(--hud-border);
+    padding-bottom: 0.3rem;
+}
+
+.ctrl-row {
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.3rem;
+    letter-spacing: 0.05em;
+}
+
+kbd {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 3px;
+    padding: 0.05rem 0.3rem;
+    font-size: 0.55rem;
+    font-family: var(--font-mono);
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+.ctrl-toggle {
+    margin-top: 0.5rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.35);
+    cursor: pointer;
+    text-align: right;
+    pointer-events: auto;
+}
+
+.ctrl-toggle:hover { color: var(--accent); }
+
+/* ---------- Engine Status Indicators (bottom-right) ---------- */
+#engine-status {
+    position: absolute;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 10px;
+    padding: 0.7rem 0.9rem;
+    backdrop-filter: blur(8px);
+}
+
+.status-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.6);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+.status-dot.active-green {
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+}
+
+.status-dot.active-amber {
+    background: var(--amber);
+    box-shadow: 0 0 6px var(--amber);
+}
+
+.status-dot.active-red {
+    background: var(--red);
+    box-shadow: 0 0 6px var(--red);
+}
+
+/* ---------- Minimap ---------- */
+#minimap-wrap {
+    position: absolute;
+    top: 60px;
+    right: 1.2rem;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 10px;
+    padding: 0.4rem;
+    backdrop-filter: blur(8px);
+}
+
+#minimap {
+    display: block;
+    border-radius: 6px;
+    opacity: 0.85;
+}
+
+#minimap-label {
+    text-align: center;
+    font-size: 0.5rem;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.35);
+    margin-top: 0.2rem;
+}
+
+/* ---------- Interior HUD ---------- */
+#interior-hud {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    pointer-events: none;
+}
+
+#interior-hud.hidden { display: none; }
+
+#steering-wheel-hud {
+    margin-bottom: 0.5rem;
+    opacity: 0.7;
+}
+
+#dashboard-lights {
+    position: absolute;
+    bottom: 2.5rem;
+    display: flex;
+    gap: 2rem;
+}
+
+.dash-light {
+    font-size: 1.2rem;
+    opacity: 0.15;
+    transition: opacity 0.2s, text-shadow 0.2s;
+}
+
+.dash-light.green { color: var(--green); }
+.dash-light.active { opacity: 1; text-shadow: 0 0 8px currentColor; }
+
+/* ---------- Drift Indicator ---------- */
+#drift-indicator {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-disp);
+    font-size: 2.5rem;
+    letter-spacing: 0.3em;
+    color: var(--accent2);
+    text-shadow: 0 0 20px var(--accent2);
+    animation: drift-flash 0.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+#drift-indicator.hidden { display: none; }
+
+@keyframes drift-flash {
+    0%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    50%       { opacity: 0.6; transform: translateX(-50%) scale(1.05); }
+}
+
+/* ---------- Notification ---------- */
+#notification {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: #fff;
+    background: var(--hud-bg);
+    border: 1px solid var(--hud-border);
+    border-radius: 20px;
+    padding: 0.4rem 1.2rem;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ---------- Scanline overlay (subtle cinematic effect) ---------- */
+#hud::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.015) 2px,
+        rgba(0,0,0,0.015) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ---------- Scrollbar (hidden) ---------- */
+::-webkit-scrollbar { display: none; }
+
+/* ---------- Utility ---------- */
+.hidden { display: none !important; }

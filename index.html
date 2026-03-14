@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperDrive 3D — Driving Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo">HYPERDRIVE</div>
+            <div class="loader-sub">3D DRIVING SIMULATOR</div>
+            <div class="loader-bar-wrap">
+                <div class="loader-bar" id="loader-bar"></div>
+            </div>
+            <div class="loader-status" id="loader-status">Initializing engine...</div>
+        </div>
+    </div>
+
+    <!-- Main Canvas -->
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div id="hud" class="hidden">
+
+        <!-- Speedometer cluster -->
+        <div id="speedo-cluster">
+            <canvas id="speedo-canvas" width="200" height="200"></canvas>
+            <canvas id="tacho-canvas" width="160" height="160"></canvas>
+            <div id="gear-display">
+                <span id="gear-num">1</span>
+                <span id="gear-label">GEAR</span>
+            </div>
+            <div id="speed-digital">
+                <span id="speed-val">0</span>
+                <span id="speed-unit">km/h</span>
+            </div>
+        </div>
+
+        <!-- Top bar info -->
+        <div id="top-bar">
+            <div id="top-left">
+                <span id="time-display">12:00</span>
+                <span id="weather-display">☀ CLEAR</span>
+            </div>
+            <div id="top-center">
+                <span class="game-title">HYPERDRIVE</span>
+            </div>
+            <div id="top-right">
+                <span id="fps-counter">60 FPS</span>
+            </div>
+        </div>
+
+        <!-- Camera mode indicator -->
+        <div id="camera-mode">
+            <span id="cam-name">THIRD PERSON</span>
+            <span class="cam-hint">C — CHANGE CAM</span>
+        </div>
+
+        <!-- Controls overlay (top right) -->
+        <div id="controls-panel">
+            <div class="ctrl-title">CONTROLS</div>
+            <div class="ctrl-row"><kbd>W / ↑</kbd> Accelerate</div>
+            <div class="ctrl-row"><kbd>S / ↓</kbd> Brake / Reverse</div>
+            <div class="ctrl-row"><kbd>A / ←</kbd> Steer Left</div>
+            <div class="ctrl-row"><kbd>D / →</kbd> Steer Right</div>
+            <div class="ctrl-row"><kbd>SPACE</kbd> Handbrake</div>
+            <div class="ctrl-row"><kbd>C</kbd> Camera</div>
+            <div class="ctrl-row"><kbd>H</kbd> Toggle HUD</div>
+            <div class="ctrl-toggle" id="ctrl-toggle" onclick="toggleControls()">HIDE</div>
+        </div>
+
+        <!-- Engine status -->
+        <div id="engine-status">
+            <div class="status-row">
+                <div class="status-dot" id="dot-engine"></div>
+                <span>ENGINE</span>
+            </div>
+            <div class="status-row">
+                <div class="status-dot" id="dot-abs"></div>
+                <span>ABS</span>
+            </div>
+            <div class="status-row">
+                <div class="status-dot" id="dot-tcs"></div>
+                <span>TCS</span>
+            </div>
+        </div>
+
+        <!-- Minimap -->
+        <div id="minimap-wrap">
+            <canvas id="minimap" width="160" height="160"></canvas>
+            <div id="minimap-label">MAP</div>
+        </div>
+
+        <!-- Interior overlay (visible in first-person) -->
+        <div id="interior-hud" class="hidden">
+            <div id="steering-wheel-hud">
+                <canvas id="steering-canvas" width="140" height="140"></canvas>
+            </div>
+            <div id="dashboard-lights">
+                <div class="dash-light green" id="dl-left">◄</div>
+                <div class="dash-light green" id="dl-right">►</div>
+            </div>
+        </div>
+
+        <!-- Damage / drift indicator -->
+        <div id="drift-indicator" class="hidden">
+            <span>DRIFT!</span>
+        </div>
+
+        <!-- Notification area -->
+        <div id="notification"></div>
+    </div>
+
+    <!-- Three.js from CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Post-processing from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+
+    <!-- Main game script -->
+    <script src="main.js"></script>
+</body>
+</html>
